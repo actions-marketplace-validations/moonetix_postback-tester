@@ -279,7 +279,7 @@
     </div>
     <div role="tabpanel" id="panel-moonetix" aria-labelledby="tab-moonetix">
       <div class="snip">
-        <div class="snip-top"><span>With the URL you saved on the Postback page</span><button class="btn copy" type="button" data-copy="run-moonetix" data-name="Command for a Moonetix endpoint">Copy</button></div>
+        <div class="snip-top"><span>With the URL you saved in the Postback section of your offerwall</span><button class="btn copy" type="button" data-copy="run-moonetix" data-name="Command for a Moonetix endpoint">Copy</button></div>
         <pre class="code" id="run-moonetix" tabindex="0" role="region" aria-label="Command for a Moonetix endpoint">{{SNIP_MOONETIX}}</pre>
       </div>
       <p class="note">The <code>moonetix</code> preset reproduces a Moonetix postback byte for byte: the documented macros, values encoded like PHP <code>rawurlencode()</code>, and <code>{hash}</code> as lowercase hex HMAC-SHA256 of <code>transaction_id:user_id:reward:status</code>.</p>

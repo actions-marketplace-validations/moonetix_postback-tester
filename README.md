@@ -91,12 +91,12 @@ The tool is on [npm](https://www.npmjs.com/package/@moonetix/postback-tester). R
 ## Test a Moonetix endpoint
 
 ```sh
-export MOONETIX_POSTBACK_KEY=...   # Postback page of your Moonetix dashboard
+export MOONETIX_POSTBACK_KEY=...   # Postback section of your offerwall
 npx @moonetix/postback-tester --preset moonetix \
   'https://staging.example.com/postback?user={user_id}&tx={transaction_id}&event={event_id}&status={status}&reward={reward}&payout={payout}&hash={hash}'
 ```
 
-Use the same URL you saved on the Postback page. The `moonetix` preset reproduces a Moonetix postback exactly:
+Use the same URL you saved in the Postback section of your offerwall. The `moonetix` preset reproduces a Moonetix postback exactly:
 
 - the documented macros and no others; an unknown macro such as `{foo}` stays in the URL as it is,
 - values encoded like PHP `rawurlencode()`, so `!'()*` are percent-encoded too,
@@ -107,7 +107,7 @@ Use the same URL you saved on the Postback page. The `moonetix` preset reproduce
 
 The test suite rebuilds 132 postbacks produced by the Moonetix postback code itself, across user IDs with special characters, rounding edge cases and both statuses, and requires byte-for-byte equality ([test/moonetix.test.js](test/moonetix.test.js)). Options that would change any of this, such as `--sign` or `--method`, are refused with this preset. Set macro values with `--user`, `--reward`, `--payout` or `--set offer_id=123`.
 
-The dashboard test is still worth running once your endpoint is public: open Offerwalls, your offerwall, Integration, and click **Send a test postback**, or use the Postback page. It goes through the real delivery path, including DNS and TLS from the Moonetix servers.
+The dashboard test is still worth running once your endpoint is public: open Offerwalls, your offerwall, Integration, and click **Send a test postback**, or use the Postback section. It goes through the real delivery path, including DNS and TLS from the Moonetix servers.
 
 ## Test any other network
 
