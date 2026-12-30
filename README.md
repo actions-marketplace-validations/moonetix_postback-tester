@@ -98,11 +98,11 @@ npx @moonetix/postback-tester --preset moonetix \
 
 Use the same URL you saved in the Postback section of your offerwall. The `moonetix` preset reproduces a Moonetix postback exactly:
 
-- the documented macros and no others; an unknown macro such as `{foo}` stays in the URL as it is,
+- the Moonetix macros and no others; an unknown macro such as `{foo}` stays in the URL as it is,
 - values encoded like PHP `rawurlencode()`, so `!'()*` are percent-encoded too,
 - rewards with at most five decimals and no trailing zeros (`150`, `0.75`, `1.00001`),
 - `{hash}` = lowercase hex HMAC-SHA256 of `transaction_id:user_id:reward:status`, keyed with your postback secret key,
-- status `1` and `2`, `{state}` `credited` and `reversed`, `GET`, user agent `Moonetix-Postback/1.0`, no redirects followed,
+- status `1` for a credit and `2` for a reversal, `GET`, user agent `Moonetix-Postback/1.0`, no redirects followed,
 - the defaults of "Send a test postback": transaction and event IDs starting with `test_`, `offer_id` 0, `sub1` to `sub5` set to `test_sub1` to `test_sub5`.
 
 The test suite rebuilds 132 postbacks produced by the Moonetix postback code itself, across user IDs with special characters, rounding edge cases and both statuses, and requires byte-for-byte equality ([test/moonetix.test.js](test/moonetix.test.js)). Options that would change any of this, such as `--sign` or `--method`, are refused with this preset. Set macro values with `--user`, `--reward`, `--payout` or `--set offer_id=123`.
@@ -236,7 +236,6 @@ Other keys: `method`, `body`, `bodyType`, `headers`, `reversalReward`, `okBody`,
 | `MOONETIX_POSTBACK_KEY` | `--preset moonetix` (falls back to `POSTBACK_SECRET`) | none, required |
 | `POSTBACK_SECRET` | `--preset custom`, when the signature or URL uses the secret | none |
 | any name | `--secret-env NAME` or `"secretEnv"` in the config file, instead of the two above | none |
-| `MOONETIX_APP_ID` | the `{app_id}` macro of the moonetix preset | `demoapp0000000000000001` |
 | `PORT`, `HOST` | `examples/echo-server.js` | `8080`, `127.0.0.1` |
 | `MODE` | `examples/echo-server.js`: `strict` or `naive` | `strict` |
 | `DELAY_MS` | `examples/echo-server.js`: delay before each answer, to try `--slow` | `0` |
